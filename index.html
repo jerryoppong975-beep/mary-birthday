@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d19">
+<title>Celebrating Mrs Mary Arko Oppong</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #e8c77e;
+  --cream: #fff9ed;
+  --green: #10231c;
+  --wine: #6e2438;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 50% 0%, #294638 0%, transparent 55%),
+    linear-gradient(145deg, #101d19, #25151c 75%);
+  font-family: "DM Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  background-image:
+    radial-gradient(circle, #fff 1px, transparent 1.5px),
+    radial-gradient(circle, #e8c77e 1px, transparent 1.5px);
+  background-size: 75px 85px, 120px 130px;
+  background-position: 0 0, 35px 50px;
+  animation: sparkle 12s linear infinite;
+}
+
+@keyframes sparkle {
+  from { background-position: 0 0, 35px 50px; }
+  to { background-position: 0 180px, 35px 230px; }
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 18px;
+  position: relative;
+}
+
+.panel {
+  width: min(100%, 760px);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 17px;
+}
+
+.welcome-title {
+  font-size: clamp(48px, 12vw, 100px);
+  line-height: .9;
+  letter-spacing: -5px;
+  margin: 0 0 22px;
+  font-weight: 700;
+  background: linear-gradient(120deg, #fff8e7, #e8c77e, #fff1cc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-line {
+  color: #e8ddc8;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+.portrait-frame {
+  width: min(66vw, 270px);
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 24px;
+  padding: 7px;
+  border: 1px solid rgba(232,199,126,.8);
+  border-radius: 145px 145px 28px 28px;
+  background: linear-gradient(145deg, #e8c77e, #75512a, #e8c77e);
+  box-shadow: 0 20px 70px rgba(0,0,0,.35);
+  overflow: hidden;
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 140px 140px 22px 22px;
+  display: block;
+}
+
+.person-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(29px, 7vw, 45px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin: 0 auto 8px;
+}
+
+.person-caption {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 27px;
+}
+
+.begin-button {
+  border: 0;
+  padding: 17px 48px;
+  border-radius: 50px;
+  color: #211a10;
+  background: linear-gradient(110deg, #f7e5b2, #d8ad58);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 8px 35px rgba(216,173,88,.25);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.begin-button:active {
+  transform: scale(.96);
+}
+
+.begin-button:hover {
+  box-shadow: 0 12px 45px rgba(216,173,88,.4);
+}
+
+.small-note {
+  color: #c7bda9;
+  font-size: 11px;
+  margin-top: 17px;
+  letter-spacing: 1px;
+}
+
+#celebration {
+  display: none;
+  animation: appear 1.2s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.main-heading {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(42px, 10vw, 76px);
+  line-height: .95;
+  color: var(--gold);
+  margin: 8px 0 12px;
+}
+
+.subtitle {
+  color: #e8ddc8;
+  letter-spacing: 3px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 27px;
+}
+
+.message-card {
+  width: min(100%, 650px);
+  margin: 25px auto;
+  padding: clamp(23px, 6vw, 42px);
+  border: 1px solid rgba(232,199,126,.45);
+  border-radius: 25px;
+  background: rgba(255,255,255,.055);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 60px rgba(0,0,0,.18);
+}
+
+.message-card p {
+  color: #f3ead9;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.verse {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 24px;
+  line-height: 1.35;
+  margin-top: 26px;
+}
+
+.verse-reference {
+  color: #c7bda9;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.signature {
+  color: var(--gold);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 30px;
+  margin-top: 28px;
+}
+
+.status {
+  color: #d5c8b1;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 22px;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  .screen { padding: 25px 17px; }
+  .welcome-title { letter-spacing: -3px; }
+  .message-card p { font-size: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="birthdayAudio" preload="auto">
+  <source src="nastelbom-happy-birthday-495860.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="christmasAudio" preload="auto">
+  <source src="nastelbom-christmas-christmas-holiday-643248.mp3" type="audio/mpeg">
+</audio>
+
+<!-- WELCOME SCREEN -->
+<section class="screen" id="welcomeScreen">
+  <div class="panel">
+    <div class="eyebrow">A special celebration</div>
+
+    <h1 class="welcome-title">WELCOME</h1>
+
+    <div class="intro-line">
+      A beautiful day. A beautiful life. A special celebration.
+    </div>
+
+    <div class="portrait-frame">
+      <img src="mary-birthday.jpg"
+           alt="Mrs Mary Arko Oppong"
+           onerror="this.style.display='none';">
+    </div>
+
+    <h2 class="person-name">Mrs Mary Arko Oppong</h2>
+    <div class="person-caption">Christmas & Birthday Celebration</div>
+
+    <button class="begin-button" id="beginButton">
+      BEGIN
+    </button>
+
+    <div class="small-note">A celebration made especially for you</div>
+  </div>
+</section>
+
+<!-- MAIN CELEBRATION -->
+<section class="screen" id="celebration">
+  <div class="panel">
+
+    <div class="eyebrow">With love and gratitude</div>
+
+    <h1 class="main-heading">Happy Birthday</h1>
+
+    <div class="subtitle">Mrs Mary Arko Oppong</div>
+
+    <div class="portrait-frame">
+      <img src="mary-birthday.jpg"
+           alt="Mrs Mary Arko Oppong">
+    </div>
+
+    <div class="message-card hidden" id="messageCard">
+      <div class="eyebrow">A message for you</div>
+
+      <p>
+        On this special Christmas day, we celebrate the precious gift
+        of your life. May God continue to bless you with good health,
+        lasting peace, renewed strength and abundant grace. Thank you
+        for your kindness, dedication, leadership and the positive
+        difference you make in the lives of others. May every new year
+        bring fresh opportunities, divine favour and countless reasons
+        to rejoice. May God's goodness continue to guide and surround
+        you always.
+      </p>
+
+      <div class="verse">
+        “The Lord bless thee, and keep thee:
+        The Lord make his face shine upon thee,
+        and be gracious unto thee.”
+      </div>
+
+      <div class="verse-reference">NUMBERS 6:24–25 · KJV</div>
+
+      <div class="signature">Happy Birthday, Madam!</div>
+    </div>
+
+    <div class="status" id="statusText">
+      Your special celebration
+    </div>
+
+  </div>
+</section>
+
+<script>
+const birthdayAudio = document.getElementById("birthdayAudio");
+const christmasAudio = document.getElementById("christmasAudio");
+const welcomeScreen = document.getElementById("welcomeScreen");
+const celebration = document.getElementById("celebration");
+const beginButton = document.getElementById("beginButton");
+const messageCard = document.getElementById("messageCard");
+const statusText = document.getElementById("statusText");
+
+let started = false;
+
+birthdayAudio.volume = 0.85;
+christmasAudio.volume = 0;
+
+async function tryBirthdayAutoplay() {
+  try {
+    await birthdayAudio.play();
+  } catch (error) {
+    // Mobile browsers may require a tap before playing audio.
+  }
+}
+
+// Try to start the birthday song as soon as the welcome screen appears.
+tryBirthdayAutoplay();
+
+function fadeOut(audio, duration) {
+  return new Promise(resolve => {
+    const startingVolume = audio.volume;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      audio.volume = startingVolume * (1 - progress);
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        audio.volume = startingVolume;
+        resolve();
+      }
+    }
+
+    requestAnimationFrame(step);
+  });
+}
+
+function announceBirthday() {
+  statusText.textContent = "A special birthday wish";
+
+  if (!("speechSynthesis" in window)) {
+    messageCard.classList.remove("hidden");
+    return;
+  }
+
+  const announcement = new SpeechSynthesisUtterance(
+    "Happy birthday to you, Madam Mary Arko Oppong!"
+  );
+
+  announcement.lang = "en-GB";
+  announcement.rate = 0.82;
+  announcement.pitch = 1;
+  announcement.volume = 1;
+
+  announcement.onend = () => {
+    messageCard.classList.remove("hidden");
+    statusText.textContent = "With love and warm wishes";
+  };
+
+  announcement.onerror = () => {
+    messageCard.classList.remove("hidden");
+    statusText.textContent = "With love and warm wishes";
+  };
+
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(announcement);
+}
+
+async function startChristmasTransition() {
+  statusText.textContent = "A Christmas celebration";
+
+  await fadeOut(birthdayAudio, 1800);
+
+  christmasAudio.currentTime = 0;
+  christmasAudio.volume = 0;
+
+  try {
+    await christmasAudio.play();
+  } catch (error) {
+    statusText.textContent =
+      "Tap BEGIN again if your browser has paused the music.";
+    return;
+  }
+
+  const fadeDuration = 2200;
+  const startTime = performance.now();
+
+  function fadeIn(now) {
+    const progress = Math.min(
+      (now - startTime) / fadeDuration, 1
+    );
+
+    christmasAudio.volume = 0.85 * progress;
+
+    if (progress < 1) {
+      requestAnimationFrame(fadeIn);
+    }
+  }
+
+  requestAnimationFrame(fadeIn);
+}
+
+beginButton.addEventListener("click", async () => {
+  if (started) return;
+  started = true;
+
+  welcomeScreen.style.display = "none";
+  celebration.style.display = "flex";
+
+  statusText.textContent = "Let the celebration begin";
+
+  // If autoplay was blocked, the BEGIN tap starts the birthday song.
+  if (birthdayAudio.paused) {
+    try {
+      await birthdayAudio.play();
+    } catch (error) {
+      statusText.textContent =
+        "Your browser could not start the music.";
+      return;
+    }
+  }
+
+  // Let the recognisable birthday-song section play after BEGIN.
+  setTimeout(async () => {
+    await startChristmasTransition();
+  }, 15000);
+});
+
+// When the Christmas song finishes, announce the birthday.
+christmasAudio.addEventListener("ended", () => {
+  announceBirthday();
+});
+</script>
+
+</body>
+</html>
